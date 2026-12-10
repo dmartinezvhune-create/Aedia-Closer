@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cuestionario · Leads «Imposible contactar» · AEDIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --void:#070707; --panel:#0f0f0f; --panel2:#141414; --line:#262219;
+  --gold:#C9A84C; --gold2:#E2C77E; --ivory:#F2ECDD; --muted:#A49C8A; --soft:#6f685a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--ivory);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.65}
+p,.just{text-align:justify;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:break-word}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:50;transition:width .3s}
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:34px 24px;background:#0a0a0a;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:30px}
+.brand svg{width:34px;height:34px}
+.brand b{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.14em;font-size:13px;color:var(--ivory)}
+.brand b span{color:var(--gold)}
+aside h4{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.2em;color:var(--soft);margin-bottom:14px;font-weight:500}
+aside ol{list-style:none}
+aside li a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.35;transition:.2s}
+aside li a:hover{background:var(--panel2);color:var(--ivory)}
+aside li a.active{background:var(--panel2);color:var(--gold2)}
+aside li a i{font-style:normal;font-family:'Cinzel',serif;font-size:11px;color:var(--gold);min-width:22px;padding-top:2px}
+aside li a.done i::after{content:" ✓";color:var(--gold2)}
+.save{margin-top:26px;font-size:12px;color:var(--soft)}
+main{padding:0 0 120px}
+.hero{padding:90px 8vw 60px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 0%,rgba(201,168,76,.09),transparent 60%)}
+.kicker{font-family:'Cinzel',serif;letter-spacing:.24em;font-size:12px;color:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,5vw,60px);line-height:1.08;margin:18px 0 22px;max-width:850px}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p{max-width:760px;color:var(--muted);font-size:17px;margin-bottom:14px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:7px 15px;font-size:13px;color:var(--muted)}
+.pill b{color:var(--gold2);font-weight:600}
+section.block{padding:64px 8vw 10px;max-width:1080px}
+.bnum{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.22em;color:var(--gold)}
+section.block h2{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;margin:8px 0 12px}
+.intro{color:var(--muted);max-width:780px;margin-bottom:28px}
+.dato{border-left:2px solid var(--gold);background:var(--panel);padding:16px 20px;border-radius:0 10px 10px 0;margin:0 0 18px;color:var(--ivory);font-size:15px}
+.dato small{display:block;font-family:'Cinzel',serif;letter-spacing:.18em;font-size:10px;color:var(--gold);margin-bottom:6px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:16px}
+.q label.t{display:block;font-weight:600;margin-bottom:4px}
+.q .h{font-size:13.5px;color:var(--soft);margin-bottom:12px}
+input[type=text],input[type=number],textarea{width:100%;background:var(--void);border:1px solid #2c2820;border-radius:9px;color:var(--ivory);font-family:inherit;font-size:15px;padding:12px 14px;outline:none;transition:.2s}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--gold)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:inline-block;border:1px solid #2c2820;border-radius:30px;padding:8px 16px;font-size:14px;color:var(--muted);cursor:pointer;transition:.2s;user-select:none}
+.opt input:checked+span{border-color:var(--gold);color:var(--void);background:var(--gold)}
+.opt span:hover{border-color:var(--gold)}
+.follow{margin-top:12px}
+.final{margin:60px 8vw 0;max-width:900px;border:1px solid var(--gold);border-radius:18px;padding:36px;background:linear-gradient(180deg,#121008,#0b0b0b)}
+.final h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin-bottom:10px}
+.final p{color:var(--muted);margin-bottom:20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+button{font-family:'DM Sans',sans-serif;font-weight:600;font-size:15px;border-radius:40px;padding:14px 26px;cursor:pointer;border:1px solid var(--gold);transition:.2s}
+.primary{background:var(--gold);color:#111}
+.primary:hover{background:var(--gold2)}
+.ghost{background:transparent;color:var(--gold2)}
+.ghost:hover{background:#1a160c}
+#msg{margin-top:16px;font-size:14px;color:var(--gold2)}
+footer{margin:60px 8vw 0;color:var(--soft);font-size:13px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  aside ol{display:none}
+  .hero{padding:60px 6vw 40px}
+  section.block{padding:48px 6vw 6px}
+  .final{margin:40px 6vw 0;padding:26px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="layout">
+<aside>
+  <div class="brand">
+    <svg viewBox="0 0 40 40"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#C9A84C" stroke-width="2"/><polyline points="13,20 18,25 28,14" fill="none" stroke="#C9A84C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>CLOSER <span>SEARCH</span></b>
+  </div>
+  <h4>BLOQUES</h4>
+  <ol id="nav"></ol>
+  <div class="save" id="saveState">Tus respuestas se guardan solas en este navegador.</div>
+</aside>
+
+<main>
+  <header class="hero">
+    <div class="kicker">AEDIA · CUESTIONARIO DE DIAGNÓSTICO</div>
+    <h1>Leads marcados como <em>«Imposible contactar»</em></h1>
+    <p>Hola Charo. Hemos revisado el historial del CRM de los leads que entraron entre el 9 de noviembre y el 9 de diciembre, y hay algunas cosas que queremos entender bien antes de sacar ninguna conclusión.</p>
+    <p>Esto no es un examen. El CRM solo enseña los cambios de etapa y los mensajes enviados desde la ficha, pero no las llamadas, así que hay mucho de tu trabajo que no se ve. Tú eres quien mejor sabe qué ha pasado con cada lead. Si algo tiene explicación, cuéntanosla. Si no la tiene o no lo sabes, dilo tal cual, que también nos sirve.</p>
+    <p>Te llevará unos 15 minutos. Al final se genera un PDF que me llega directamente por WhatsApp.</p>
+    <div class="pills">
+      <div class="pill"><b>50</b> leads marcados «Imposible»</div>
+      <div class="pill"><b>46</b> siguen en esa etapa</div>
+      <div class="pill"><b>26 %</b> de tu reparto</div>
+      <div class="pill"><b>7,7 h</b> de mediana en «2º intento»</div>
+    </div>
+  </header>
+
+  <div id="blocks"></div>
+
+  <div class="final" id="enviar">
+    <h2>Enviar respuestas</h2>
+    <p>Pulsa el botón y se genera un PDF con todo lo que has escrito. En el móvil podrás compartirlo directamente por WhatsApp. En el ordenador se descarga el PDF y se abre WhatsApp para que me lo adjuntes.</p>
+    <div class="btns">
+      <button class="primary" onclick="enviar('wa')">Generar PDF y enviar por WhatsApp</button>
+      <button class="ghost" onclick="enviar('mail')">Enviar por email</button>
+      <button class="ghost" onclick="enviar('pdf')">Solo descargar el PDF</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+  <footer>Closer Search · www.closersearch.com · Documento interno para el equipo de cierre de AEDIA. Gracias por tu tiempo, Charo.</footer>
+</main>
+</div>
+
+<script>
+const EXPL = ["Sí, tiene explicación","No lo sé","Prefiero hablarlo en una llamada"];
+const BLOCKS = [
+ {id:"b1", t:"Sobre ti y tu día a día", intro:"Para entender el contexto en el que trabajas los leads.", qs:[
+  {id:"nombre", type:"text", l:"Tu nombre"},
+  {id:"horario", type:"textarea", l:"¿Qué horario haces normalmente para AEDIA?", h:"Días y horas. Si cambia según el día, cuéntalo."},
+  {id:"otras", type:"check", l:"Además de llamar a los leads nuevos, ¿qué otras tareas te ocupan tiempo?", o:["Campaña FUNDAE a empresas cliente","Prospección por LinkedIn","Seguimientos de leads antiguos","Cierres y cobros","Tareas administrativas del CRM","Otro trabajo fuera de AEDIA"]},
+  {id:"carga", type:"radio", l:"¿Cómo ves tu carga de trabajo con el volumen de leads de este mes?", o:["Me da tiempo de sobra","Justa pero llego","Me cuesta llegar a todo","No llego"]},
+  {id:"carga_txt", type:"textarea", l:"Si quieres, explícalo un poco más"}
+ ]},
+ {id:"b2", t:"Cómo trabajas un lead nuevo", intro:"Lo que haces desde que entra un lead hasta que lo pasas de etapa. Esto es lo que no se ve en el CRM.", qs:[
+  {id:"llamadas1", type:"radio", l:"Antes de pasar un lead a «2º intento», ¿cuántas veces le llamas normalmente?", o:["1 vez","2 veces","3 veces","Más de 3","Depende"]},
+  {id:"total", type:"radio", l:"Y en total, antes de marcarlo como «Imposible contactar», ¿cuántas llamadas suele llevar?", o:["1 o 2","3","4 o 5","Más de 5","Depende"]},
+  {id:"dias", type:"radio", l:"¿Esas llamadas suelen ser en días distintos o el mismo día?", o:["Casi siempre el mismo día","Normalmente en dos días","En tres días o más","Depende"]},
+  {id:"franjas", type:"check", l:"¿En qué franjas sueles llamar?", o:["Primera hora (9 a 11)","Media mañana (11 a 14)","Mediodía (14 a 16)","Tarde (16 a 18)","Después de las 18","Fines de semana"]},
+  {id:"otros_canales", type:"check", l:"¿Qué haces además de llamar?", o:["WhatsApp desde la ficha del CRM","WhatsApp desde mi móvil","Email","Dejo mensaje en el buzón de voz","SMS","Nada más, solo llamo"]},
+  {id:"criterio", type:"textarea", l:"Con tus palabras, ¿cuándo decides que un lead es «Imposible contactar»?", h:"Qué tiene que haber pasado para que lo marques así."},
+  {id:"aprendido", type:"radio", l:"¿Ese criterio te lo explicó alguien o es tu manera de trabajarlo?", o:["Me lo indicaron en AEDIA","Me lo indicó Closer Search","Es mi criterio","No hay un criterio claro"]}
+ ]},
+ {id:"b3", t:"El paso por «2º intento»", intro:"Lo que nos enseña el historial y lo que queremos entender.", qs:[
+  {id:"dato2", type:"dato", l:"De mediana, un lead está 7,7 horas en «2º intento» antes de salir. En 22 de 45 casos se cerró el mismo día en que pasó a segundo intento. Macarena los mantiene unas 39 horas y después los pasa a «En seguimiento»."},
+  {id:"seg_cuadra", type:"radio", l:"¿Te cuadra que el segundo intento dure tan poco?", o:["Sí, es lo que hago","No me cuadra, creo que llamo más","No lo había pensado"]},
+  {id:"seg_exp", type:"explica", l:"¿Hay algún motivo para cerrar el segundo intento el mismo día?"},
+  {id:"seguim", type:"textarea", l:"¿Qué diferencia hay para ti entre pasar un lead a «En seguimiento» y pasarlo a «Imposible»?"}
+ ]},
+ {id:"b4", t:"Leads que entran fuera de horario", intro:"Muchos leads entran de noche o en fin de semana.", qs:[
+  {id:"dato4", type:"dato", l:"32 de los 50 leads entraron fuera del horario de oficina. Un lead que entra de noche tiene, en la práctica, un solo día laborable para que le cojan el teléfono. La mediana desde la entrada hasta «Imposible» es de 8,8 horas laborables."},
+  {id:"noche", type:"textarea", l:"¿Tratas distinto un lead que entra a las 23 h que uno que entra a las 10 h?", h:"Por ejemplo, si le escribes antes de llamar o si esperas a la tarde."},
+  {id:"noche_contesta", type:"radio", l:"Según tu experiencia, ¿los que entran de noche contestan peor?", o:["Sí, bastante peor","Algo peor","Igual","Mejor","No me he fijado"]}
+ ]},
+ {id:"b5", t:"Casos concretos", intro:"Cinco cosas que nos han llamado la atención. En cada una dinos si tiene explicación, y cuál.", qs:[
+  {id:"dato5a", type:"dato", l:"Lunes 16/11. Entre las 17.50 y las 18.22 se marcaron 10 leads como «Imposible» en 32 minutos. Los 10 habían pasado a «2º intento» esa misma mañana, entre 6 y 8 horas antes."},
+  {id:"c_tanda", type:"explica", l:"¿Qué pasó esa tarde?"},
+  {id:"dato5b", type:"dato", l:"Domingo 29/11. Los leads 6441, 6446 y 6447 pasaron de «Por contactar» directamente a «Imposible» entre las 11.56 y las 12.17, pocas horas después de entrar y sin segundo intento. Dos eran de la campaña de Financieros."},
+  {id:"c_domingo", type:"explica", l:"¿Por qué esos tres se cerraron en domingo y sin segundo intento?"},
+  {id:"dato5c", type:"dato", l:"Los leads 6313, 6446, 6475, 6516 y 6517 se marcaron como «Imposible» y después pasaron a «En seguimiento», es decir, al final sí se pudo hablar con ellos."},
+  {id:"c_locali", type:"explica", l:"¿Sabes cómo se acabó contactando con ellos? ¿Llamaron ellos, contestaron un WhatsApp…?"},
+  {id:"dato5d", type:"dato", l:"Cada semana más rápido. La mediana hasta marcar «Imposible» bajó de 9 horas laborables en la semana del 9/11 a 3,9 en la del 30/11."},
+  {id:"c_rapido", type:"explica", l:"¿A qué crees que se debe que cada semana se cierren antes?"},
+  {id:"dato5e", type:"dato", l:"Desde el 4/12 no se ha marcado ningún lead como «Imposible». El 9/12 había 13 leads con unas 50 horas en «2º intento»."},
+  {id:"c_parada", type:"explica", l:"¿Qué ha cambiado desde el 4/12?"}
+ ]},
+ {id:"b6", t:"La calidad de los leads", intro:"Tu visión desde el teléfono. Nadie la conoce mejor que tú.", qs:[
+  {id:"motivos", type:"check", l:"Cuando un lead no contesta, ¿qué es lo que más te encuentras?", o:["Da tono y no lo coge nadie","Salta el buzón de voz","Número apagado o fuera de cobertura","Número erróneo o que no existe","Número extranjero","Me cuelga al decir de dónde llamo","Dice que no pidió información","Contesta una persona distinta"]},
+  {id:"campanas", type:"textarea", l:"¿Hay campañas u orígenes que notes peores que otros?", h:"Meta agencia, Financieros, Logística, Toolkit, web, ChatGPT, Google Grants…"},
+  {id:"cuenta_ajena", type:"textarea", l:"19 de los 50 decían trabajar por cuenta ajena o tener empresa con empleados. ¿Notas algo especial con ese perfil? Por ejemplo, que no pueden atender en horario laboral."},
+  {id:"spam", type:"radio", l:"¿Sabes si el número desde el que llamas aparece como spam o como desconocido en el móvil del lead?", o:["Sí, me ha pasado","Creo que puede pasar","No, creo que no","No lo sé"]},
+  {id:"linea", type:"textarea", l:"¿Desde qué teléfono o línea llamas a los leads?"}
+ ]},
+ {id:"b7", t:"El CRM y el registro de llamadas", intro:"Ahora mismo las llamadas no quedan registradas, y por eso no se ve todo lo que haces.", qs:[
+  {id:"apunta", type:"radio", l:"¿Apuntas en algún sitio cuántas veces has llamado a cada lead?", o:["Sí, en una nota de la ficha","Sí, en otro sitio (libreta, Excel…)","No, lo llevo de memoria","No lo apunto"]},
+  {id:"crm_ayuda", type:"textarea", l:"¿Qué te ayudaría a llevar el control de los intentos sin perder tiempo?", h:"Un botón de llamada en el CRM, una nota rápida, recordatorios…"},
+  {id:"etapas", type:"textarea", l:"¿Las etapas actuales del CRM te parecen claras? ¿Cambiarías alguna?"}
+ ]},
+ {id:"b8", t:"Propuesta de mínimo", intro:"Queremos acordar contigo un mínimo antes de marcar un lead como «Imposible contactar». Esta es la propuesta inicial.", qs:[
+  {id:"dato8", type:"dato", l:"Tres intentos de llamada, en dos días laborables distintos, a horas diferentes (uno por la mañana y otro por la tarde) y un mensaje de WhatsApp desde la ficha entre el primer y el segundo intento."},
+  {id:"viable", type:"radio", l:"¿Te parece viable?", o:["Sí, sin problema","Sí, con algún cambio","Difícil con mi horario","No lo veo"]},
+  {id:"cambios", type:"textarea", l:"¿Qué cambiarías o qué necesitarías para poder cumplirlo?"},
+  {id:"tarde", type:"radio", l:"¿Podrías hacer al menos un intento por la tarde?", o:["Sí","Algunos días","No"]},
+  {id:"apoyo", type:"radio", l:"Si alguien te ayudara solo con los seguimientos de los leads que no contestan, ¿te vendría bien?", o:["Sí, mucho","Puede ser","Prefiero llevarlos yo"]}
+ ]},
+ {id:"b9", t:"Para terminar", intro:"Lo que no hayamos preguntado y creas que debemos saber.", qs:[
+  {id:"general", type:"explica", l:"Mirando todo en conjunto, ¿tienes una explicación general de por qué hay tantos leads en «Imposible contactar»?"},
+  {id:"mejora", type:"textarea", l:"Si tú decidieras, ¿qué cambiarías para contactar con más leads?"},
+  {id:"libre", type:"textarea", l:"Cualquier otra cosa que quieras contarnos"}
+ ]}
+];
+
+const KEY="cs_aedia_charo_imposible_v1";
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){data={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));document.getElementById("saveState").textContent="Guardado automáticamente · "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}).replace(":",".")}catch(e){} updateNav()}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+
+function render(){
+ const wrap=document.getElementById("blocks"), nav=document.getElementById("nav");
+ BLOCKS.forEach((b,i)=>{
+  const n=String(i+1).padStart(2,"0");
+  nav.insertAdjacentHTML("beforeend",`<li><a href="#${b.id}" data-b="${b.id}"><i>${n}</i>${b.t}</a></li>`);
+  let h=`<section class="block" id="${b.id}"><div class="bnum">BLOQUE ${n}</div><h2>${b.t}</h2><p class="intro">${b.intro}</p>`;
+  b.qs.forEach(q=>{
+   if(q.type==="dato"){h+=`<div class="dato just"><small>LO QUE DICE EL CRM</small>${q.l}</div>`;return}
+   h+=`<div class="q"><label class="t">${q.l}</label>${q.h?`<div class="h">${q.h}</div>`:""}`;
+   if(q.type==="text") h+=`<input type="text" data-id="${q.id}" value="${esc(data[q.id]||"")}">`;
+   if(q.type==="textarea") h+=`<textarea data-id="${q.id}">${esc(data[q.id]||"")}</textarea>`;
+   if(q.type==="radio"||q.type==="explica"){
+    const opts=q.type==="explica"?EXPL:q.o;
+    h+=`<div class="opts">`+opts.map(o=>`<label class="opt"><input type="radio" name="${q.id}" value="${esc(o)}" ${data[q.id]===o?"checked":""}><span>${o}</span></label>`).join("")+`</div>`;
+    if(q.type==="explica") h+=`<div class="follow"><textarea data-id="${q.id}_txt" placeholder="Cuéntalo aquí con tus palabras">${esc(data[q.id+"_txt"]||"")}</textarea></div>`;
+   }
+   if(q.type==="check"){
+    const sel=data[q.id]||[];
+    h+=`<div class="opts">`+q.o.map(o=>`<label class="opt"><input type="checkbox" name="${q.id}" value="${esc(o)}" ${sel.includes(o)?"checked":""}><span>${o}</span></label>`).join("")+`</div>`;
+    h+=`<div class="follow"><input type="text" data-id="${q.id}_otro" placeholder="Otro o algún matiz" value="${esc(data[q.id+"_otro"]||"")}"></div>`;
+   }
+   h+=`</div>`;
+  });
+  wrap.insertAdjacentHTML("beforeend",h+`</section>`);
+ });
+ wrap.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.id){data[t.dataset.id]=t.value}
+  else if(t.type==="radio"){data[t.name]=t.value}
+  else if(t.type==="checkbox"){data[t.name]=[...document.querySelectorAll(`input[name="${t.name}"]:checked`)].map(x=>x.value)}
+  save();
+ });
+ updateNav();
+}
+function answered(q){
+ if(q.type==="dato")return null;
+ const v=data[q.id];
+ if(Array.isArray(v))return v.length>0;
+ return !!(v&&String(v).trim());
+}
+function updateNav(){
+ let tot=0,ok=0;
+ BLOCKS.forEach(b=>{
+  let bt=0,bo=0;
+  b.qs.forEach(q=>{const a=answered(q);if(a===null)return;bt++;tot++;if(a){bo++;ok++}});
+  const a=document.querySelector(`a[data-b="${b.id}"]`);
+  if(a)a.classList.toggle("done",bt>0&&bo===bt);
+ });
+ document.getElementById("bar").style.width=(tot?ok/tot*100:0)+"%";
+}
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("aside a").forEach(a=>a.classList.toggle("active",a.dataset.b===e.target.id))}})},{rootMargin:"-40% 0px -55% 0px"});
+
+function answerText(q){
+ let v=data[q.id];
+ let out="";
+ if(Array.isArray(v))out=v.join(" · ");
+ else out=v||"";
+ if(q.type==="check"&&data[q.id+"_otro"])out+=(out?" · ":"")+data[q.id+"_otro"];
+ if(q.type==="explica"&&data[q.id+"_txt"])out+=(out?" — ":"")+data[q.id+"_txt"];
+ return out.trim()||"Sin respuesta";
+}
+
+function buildPDF(){
+ const {jsPDF}=window.jspdf;
+ const doc=new jsPDF({unit:"mm",format:"a4"});
+ const W=210,M=18,CW=W-2*M;let y=0;
+ const gold=[201,168,76];
+ function header(){
+  doc.setFillColor(7,7,7);doc.rect(0,0,W,30,"F");
+  doc.setTextColor(...gold);doc.setFont("helvetica","bold");doc.setFontSize(10);
+  doc.text("CLOSER SEARCH  ·  AEDIA",M,12);
+  doc.setTextColor(242,236,221);doc.setFontSize(15);
+  doc.text("Cuestionario · Leads «Imposible contactar»",M,22);
+  y=40;
+ }
+ function need(h){if(y+h>282){doc.addPage();header()}}
+ header();
+ doc.setTextColor(90,90,90);doc.setFont("helvetica","normal");doc.setFontSize(9);
+ doc.text("Respondido por "+(data.nombre||"Charo")+" · "+new Date().toLocaleDateString("es-ES"),M,y);y+=8;
+ BLOCKS.forEach((b,i)=>{
+  need(16);
+  doc.setDrawColor(...gold);doc.setLineWidth(.4);doc.line(M,y,W-M,y);y+=6;
+  doc.setTextColor(...gold);doc.setFont("helvetica","bold");doc.setFontSize(12);
+  doc.text("Bloque "+(i+1)+" · "+b.t,M,y);y+=7;
+  b.qs.forEach(q=>{
+   if(q.type==="dato"){
+    const l=doc.splitTextToSize(q.l,CW-4);need(l.length*4.4+4);
+    doc.setFont("helvetica","italic");doc.setFontSize(9);doc.setTextColor(120,110,90);
+    doc.text(l,M+2,y);y+=l.length*4.4+3;return;
+   }
+   const ql=doc.splitTextToSize(q.l,CW);
+   const al=doc.splitTextToSize(answerText(q),CW-4);
+   need(ql.length*4.8+al.length*4.8+5);
+   doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(30,30,30);
+   doc.text(ql,M,y);y+=ql.length*4.8;
+   doc.setFont("helvetica","normal");doc.setTextColor(60,60,60);
+   al.forEach(line=>{need(5);doc.text(line,M+4,y);y+=4.8});
+   y+=3;
+  });
+  y+=3;
+ });
+ return doc;
+}
+
+async function enviar(modo){
+ const msg=document.getElementById("msg");
+ const doc=buildPDF();
+ const nombre="Cuestionario_Imposible_contactar_"+(data.nombre||"Charo").replace(/\s+/g,"_")+".pdf";
+ if(modo==="pdf"){doc.save(nombre);msg.textContent="PDF descargado.";return}
+ const texto="Hola David, te envío el cuestionario sobre los leads marcados como «Imposible contactar» ya respondido. Te adjunto el PDF. "+(data.nombre||"Charo");
+ if(modo==="wa"){
+  try{
+   const file=new File([doc.output("blob")],nombre,{type:"application/pdf"});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],title:"Cuestionario Charo",text:texto});
+    msg.textContent="Elige WhatsApp y el chat de David para enviarlo. ¡Gracias!";return;
+   }
+  }catch(e){}
+  doc.save(nombre);
+  window.open("https://wa.me/34663347696?text="+encodeURIComponent(texto),"_blank");
+  msg.textContent="Se ha descargado el PDF y se ha abierto WhatsApp. Adjunta el PDF en el chat con David y envíalo. ¡Gracias!";
+ }
+ if(modo==="mail"){
+  doc.save(nombre);
+  window.location.href="mailto:david@closersearch.com?subject="+encodeURIComponent("Cuestionario leads «Imposible contactar»")+"&body="+encodeURIComponent(texto);
+  msg.textContent="Se ha descargado el PDF y se ha abierto tu correo. Adjunta el PDF y envíalo. ¡Gracias!";
+ }
+}
+render();
+document.querySelectorAll("section.block").forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
