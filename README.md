@@ -12,6 +12,7 @@ Web interna del equipo de cierre para trabajar la cuenta de AEDIA. Uso interno y
 - `onboarding-closers-aedia.html`: actas de las sesiones de onboarding con AEDIA
 - `vocabulario-aedia.html`: vocabulario técnico de las formaciones
 - `plan-cierre-aedia.html`: plan de cierre (rescate, RR. HH., multi-matrícula, cierre de año, 30 días, role plays)
+- `perfiles-closers-aedia.html`: perfiles seleccionados para el equipo de cierre (coincidencia de 8 o más)
 
 ## Publicar en GitHub Pages
 1. Sube todos los archivos de esta carpeta a la raíz del repositorio (incluido `.nojekyll`).
